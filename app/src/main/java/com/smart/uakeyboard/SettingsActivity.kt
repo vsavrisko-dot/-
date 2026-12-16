@@ -1,25 +1,19 @@
 package com.smart.uakeyboard
 
-import android.Manifest
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings
+import android.view.inputmethod.InputMethodManager
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.app.ActivityCompat
 
 class SettingsActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        ActivityCompat.requestPermissions(
-            this,
-            arrayOf(Manifest.permission.RECORD_AUDIO),
-            101
-        )
 
         val layout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -34,9 +28,10 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         val btnSelect = Button(this).apply {
-            text = "2. Обрати основну клавіатуру Smart UA"
+            text = "2. Обрати спосіб введення"
             setOnClickListener {
-                startActivity(Intent(Settings.ACTION_INPUT_METHOD_PICKER))
+                val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+                imm.showInputMethodPicker()
             }
         }
 
